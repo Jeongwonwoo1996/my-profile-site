@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정원우 | 백엔드 개발자</title>
+
+  <!-- Tailwind CDN (Play CDN · JIT enabled) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:        '#f97316',
+            'primary-dark': '#ea580c',
+            'primary-light':'#fb923c',
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-[#0b0b0b] text-slate-300">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-[#1a1a1a] transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#hero" class="text-xl font-bold gradient-text">JWW.dev</a>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#about"      class="nav-link text-slate-400 hover:text-white font-medium text-sm transition-colors">About</a>
+          <a href="#resume"     class="nav-link text-slate-400 hover:text-white font-medium text-sm transition-colors">Resume</a>
+          <a href="#skills"     class="nav-link text-slate-400 hover:text-white font-medium text-sm transition-colors">Skills</a>
+          <a href="#competency" class="nav-link text-slate-400 hover:text-white font-medium text-sm transition-colors">Competency</a>
+          <a href="#projects"   class="nav-link text-slate-400 hover:text-white font-medium text-sm transition-colors">Projects</a>
+          <a href="#contact"    class="nav-link text-slate-400 hover:text-white font-medium text-sm transition-colors">Contact</a>
+          <a href="#contact" class="bg-primary hover:bg-primary-dark text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+            연락하기
+          </a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button id="menu-btn" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-[#1a1a1a] transition-colors" aria-label="메뉴">
+          <svg id="icon-open"  class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0f0f0f] border-t border-[#1a1a1a] px-4 pb-4">
+      <div class="flex flex-col gap-1 pt-2">
+        <a href="#about"      class="block px-3 py-2 text-slate-400 hover:text-white hover:bg-[#1a1a1a] rounded-lg font-medium text-sm transition-colors" onclick="closeMobile()">About</a>
+        <a href="#resume"     class="block px-3 py-2 text-slate-400 hover:text-white hover:bg-[#1a1a1a] rounded-lg font-medium text-sm transition-colors" onclick="closeMobile()">Resume</a>
+        <a href="#skills"     class="block px-3 py-2 text-slate-400 hover:text-white hover:bg-[#1a1a1a] rounded-lg font-medium text-sm transition-colors" onclick="closeMobile()">Skills</a>
+        <a href="#competency" class="block px-3 py-2 text-slate-400 hover:text-white hover:bg-[#1a1a1a] rounded-lg font-medium text-sm transition-colors" onclick="closeMobile()">Competency</a>
+        <a href="#projects"   class="block px-3 py-2 text-slate-400 hover:text-white hover:bg-[#1a1a1a] rounded-lg font-medium text-sm transition-colors" onclick="closeMobile()">Projects</a>
+        <a href="#contact"    class="block px-3 py-2 text-slate-400 hover:text-white hover:bg-[#1a1a1a] rounded-lg font-medium text-sm transition-colors" onclick="closeMobile()">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ===== HERO ===== -->
+  <section id="hero" class="hero-bg min-h-screen flex items-center pt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-3xl">
+
+        <p class="text-primary font-semibold text-xs tracking-[0.25em] uppercase mb-5">Welcome to my portfolio</p>
+
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-4">
+          안녕하세요,<br>
+          <span class="gradient-text">정원우</span>입니다.
+        </h1>
+
+        <div class="text-2xl sm:text-3xl font-semibold text-slate-400 mb-6 h-10">
+          <span id="typing-text" class="typing-cursor"></span>
+        </div>
+
+        <p class="text-slate-500 text-lg leading-relaxed mb-10 max-w-xl">
+          풀스택 개발자로서 사용자 경험을 고려한 웹 서비스를 설계하고 구현합니다.<br>
+          프론트엔드부터 백엔드, DB 설계까지 전 과정을 담당합니다.
+        </p>
+
+        <div class="flex flex-wrap gap-4">
+          <a href="#projects" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-semibold px-6 py-3 rounded-xl transition-colors shadow-lg shadow-orange-900/30">
+            프로젝트 보기
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 border border-[#333] text-slate-300 hover:border-primary hover:text-white font-semibold px-6 py-3 rounded-xl transition-all">
+            연락하기
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex flex-wrap gap-8 mt-16 pt-8 border-t border-[#1f1f1f]">
+          <div>
+            <p class="text-3xl font-extrabold gradient-text">10+</p>
+            <p class="text-slate-500 text-sm mt-1">기술 스택</p>
+          </div>
+          <div>
+            <p class="text-3xl font-extrabold gradient-text">3+</p>
+            <p class="text-slate-500 text-sm mt-1">프로젝트</p>
+          </div>
+          <div>
+            <p class="text-3xl font-extrabold gradient-text">Full</p>
+            <p class="text-slate-500 text-sm mt-1">Stack</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-700 animate-bounce">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="py-24 bg-[#0f0f0f]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="fade-in text-center mb-16">
+        <p class="text-primary font-semibold text-xs tracking-[0.25em] uppercase mb-3">About Me</p>
+        <h2 class="text-4xl font-extrabold text-white">저에 대해</h2>
+        <div class="section-line mx-auto mt-4"></div>
+      </div>
+
+      <div class="fade-in grid md:grid-cols-2 gap-12 items-center">
+
+        <!-- Text -->
+        <div>
+          <h3 class="text-2xl font-bold text-white mb-4">
+            꾸준히 성장하며 완성도를 높여가는<br>
+            <span class="gradient-text">백엔드 개발자</span>를 꿈꿉니다.
+          </h3>
+          <p class="text-slate-400 leading-relaxed mb-4">
+            저는 <strong class="text-slate-200">정원우</strong>입니다. Java와 Spring Boot 기반의 백엔드를 중심으로,
+            React · Next.js 프론트엔드까지 아우르는 풀스택 개발자입니다.
+          </p>
+          <p class="text-slate-400 leading-relaxed mb-6">
+            단순히 동작하는 코드가 아니라, 예외 처리 · 데이터 무결성 · 유지보수성까지 고려된 결과물을 추구합니다.
+            MySQL 설계부터 REST API 개발, 프론트엔드 통합까지 전 사이클을 경험했습니다.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-medium rounded-full">문제 해결 능력</span>
+            <span class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-medium rounded-full">팀 협업</span>
+            <span class="px-3 py-1 bg-orange-500/10 border border-orange-500/20 text-orange-400 text-sm font-medium rounded-full">빠른 학습</span>
+          </div>
+          <!-- Contact links -->
+          <div class="flex flex-col gap-2">
+            <a href="mailto:zkjjx12@gmail.com" class="inline-flex items-center gap-2 text-slate-500 hover:text-primary text-sm transition-colors">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              zkjjx12@gmail.com
+            </a>
+            <a href="tel:+82-10-5484-6022" class="inline-flex items-center gap-2 text-slate-500 hover:text-primary text-sm transition-colors">
+              <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              +82-10-5484-6022
+            </a>
+            <a href="https://youtu.be/zXimlDv9Am8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-500 hover:text-red-400 text-sm transition-colors">
+              <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              YouTube
+            </a>
+            <a href="https://github.com/Jeongwonwoo1996" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-500 hover:text-white text-sm transition-colors">
+              <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              github.com/Jeongwonwoo1996
+            </a>
+          </div>
+        </div>
+
+        <!-- Capability cards -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="card-dark rounded-2xl p-6 text-center">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <p class="font-bold text-white">Frontend</p>
+            <p class="text-slate-500 text-sm mt-1">React, Next.js, TypeScript</p>
+          </div>
+          <div class="card-dark rounded-2xl p-6 text-center">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+            </div>
+            <p class="font-bold text-white">Backend</p>
+            <p class="text-slate-500 text-sm mt-1">Spring Boot, Java</p>
+          </div>
+          <div class="card-dark rounded-2xl p-6 text-center">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            </div>
+            <p class="font-bold text-white">Database</p>
+            <p class="text-slate-500 text-sm mt-1">MySQL</p>
+          </div>
+          <div class="card-dark rounded-2xl p-6 text-center">
+            <div class="w-12 h-12 bg-orange-500/10 rounded-xl flex items-center justify-center mx-auto mb-3">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <p class="font-bold text-white">Full-Stack</p>
+            <p class="text-slate-500 text-sm mt-1">End-to-End 개발</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motto + Philosophy -->
+      <div class="fade-in grid md:grid-cols-2 gap-6 mt-12">
+        <div class="card-dark rounded-2xl p-7">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-1 h-5 bg-primary rounded-full"></div>
+            <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-widest">인생 좌우명</h4>
+          </div>
+          <blockquote class="text-white font-semibold text-base leading-relaxed mb-4 pl-4 border-l-2 border-primary/50">
+            "지금 할 수 있는 최선을 매 순간 쌓아가면,<br>결국 원하는 곳에 도달한다."
+          </blockquote>
+          <p class="text-slate-500 text-sm leading-relaxed">
+            누구보다 빠르게 가는 것보다 꾸준히, 흔들리지 않고 한 걸음씩 쌓아가는 삶을 지향합니다.
+            비교나 조급함에 흔들리지 않고, 성장과 완성도를 향한 꾸준함이 결국 결과를 만든다고 믿습니다.
+          </p>
+        </div>
+        <div class="card-dark rounded-2xl p-7">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-1 h-5 bg-primary rounded-full"></div>
+            <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-widest">개발 철학</h4>
+          </div>
+          <blockquote class="text-white font-semibold text-base leading-relaxed mb-4 pl-4 border-l-2 border-primary/50">
+            "기능 하나라도 끝까지 완성해내는 개발자."
+          </blockquote>
+          <p class="text-slate-500 text-sm leading-relaxed">
+            단순히 동작만 하는 코드가 아니라, 예외 처리 · 데이터 무결성 · UX 흐름 · 유지보수성까지 고려된 결과물을 목표로 합니다.
+            작지만 완성도 높은 기능들이 모여 서비스 전체의 신뢰감과 안정성을 만든다고 믿습니다.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== RESUME ===== -->
+  <section id="resume" class="py-24 bg-[#0b0b0b]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="fade-in text-center mb-16">
+        <p class="text-primary font-semibold text-xs tracking-[0.25em] uppercase mb-3">Resume</p>
+        <h2 class="text-4xl font-extrabold text-white">이력사항</h2>
+        <div class="section-line mx-auto mt-4"></div>
+        <p class="text-slate-500 mt-4">학력, 경력, 교육 및 수상 이력입니다</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-start">
+
+        <!-- Left: 경력 + 학력 -->
+        <div class="flex flex-col gap-6">
+
+          <!-- 경력 -->
+          <div class="fade-in card-dark rounded-2xl p-7">
+            <div class="flex items-center gap-2 mb-5">
+              <div class="w-8 h-8 bg-orange-500/10 rounded-lg flex items-center justify-center">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">경력</h3>
+            </div>
+            <div class="relative">
+              <div class="absolute left-1.5 top-2 bottom-0 w-0.5 bg-primary/20"></div>
+              <div class="relative pl-8">
+                <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-primary ring-2 ring-[#161616]"></div>
+                <p class="font-bold text-white text-sm">메타넷디지털 ISS그룹</p>
+                <p class="text-xs text-slate-500 mt-0.5">2022. 04. ~ 2023. 09.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 학력 -->
+          <div class="fade-in card-dark rounded-2xl p-7">
+            <div class="flex items-center gap-2 mb-5">
+              <div class="w-8 h-8 bg-orange-500/10 rounded-lg flex items-center justify-center">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              </div>
+              <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">학력</h3>
+            </div>
+            <div class="relative">
+              <div class="absolute left-1.5 top-2 bottom-0 w-0.5 bg-primary/20"></div>
+              <div class="relative pl-8 pb-6">
+                <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-primary ring-2 ring-[#161616]"></div>
+                <p class="font-bold text-white text-sm">백석대학교</p>
+                <p class="text-slate-400 text-xs mt-0.5">소프트웨어학과 졸업</p>
+                <p class="text-slate-500 text-xs mt-0.5">2015.03 – 2021.02</p>
+              </div>
+              <div class="relative pl-8">
+                <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-primary/40 ring-2 ring-[#161616]"></div>
+                <p class="font-bold text-white text-sm">수성고등학교</p>
+                <p class="text-slate-400 text-xs mt-0.5">졸업</p>
+                <p class="text-slate-500 text-xs mt-0.5">2012.03 – 2015.02</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: 교육이수 -->
+        <div class="fade-in card-dark rounded-2xl p-7">
+          <div class="flex items-center gap-2 mb-5">
+            <div class="w-8 h-8 bg-orange-500/10 rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">교육이수</h3>
+          </div>
+          <div class="relative">
+            <div class="absolute left-1.5 top-2 bottom-0 w-0.5 bg-primary/20"></div>
+
+            <div class="relative pl-8 pb-6">
+              <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-primary ring-2 ring-[#161616]"></div>
+              <p class="font-bold text-white text-sm">Java 기반 DevOps 풀스택 양성 과정</p>
+              <p class="text-xs text-slate-500 mt-0.5">2025.07 ~ 2025.12</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">DataBase</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">Spring Boot</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">JDBC</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">ORM/JPA</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">DevOps & Cloud</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">CI/CD</span>
+              </div>
+            </div>
+
+            <div class="relative pl-8 pb-6">
+              <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-primary ring-2 ring-[#161616]"></div>
+              <p class="font-bold text-white text-sm">백엔드 개발 데브캠프 (남궁성 1기)</p>
+              <p class="text-xs text-slate-500 mt-0.5">2024.05 ~ 2024.12</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">Java</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">SQL</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">Spring Boot</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">MyBatis/JPA</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">AI Chatbot</span>
+                <span class="text-xs bg-orange-500/10 text-orange-400 border border-orange-500/20 px-2 py-0.5 rounded-md font-medium">Cloud</span>
+              </div>
+            </div>
+
+            <div class="relative pl-8 pb-6">
+              <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-primary/50 ring-2 ring-[#161616]"></div>
+              <p class="font-bold text-white text-sm">메타넷디지털 인턴사원 실무 양성 과정</p>
+              <p class="text-xs text-slate-500 mt-0.5">2021.12 ~ 2022.03</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">Java</span>
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">SQL</span>
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">Spring Boot</span>
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">Collaborative Project</span>
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">Deployment</span>
+              </div>
+            </div>
+
+            <div class="relative pl-8">
+              <div class="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-primary/50 ring-2 ring-[#161616]"></div>
+              <p class="font-bold text-white text-sm">디지털 데이터 융합 JAVA 응용 SW 개발자 과정</p>
+              <p class="text-xs text-slate-500 mt-0.5">2021.05 ~ 2021.11</p>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">Java</span>
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">JSP/Servlet</span>
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">MariaDB</span>
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">Spring</span>
+                <span class="text-xs bg-[#222] text-slate-400 border border-[#333] px-2 py-0.5 rounded-md font-medium">MyBatis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 수상내역 -->
+      <div class="fade-in mt-6 card-dark rounded-2xl p-7">
+        <div class="flex items-center gap-2 mb-6">
+          <div class="w-8 h-8 bg-orange-500/10 rounded-lg flex items-center justify-center">
+            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">수상내역</h3>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+          <div class="flex items-start gap-3 p-4 bg-[#1e1e1e] rounded-xl border border-[#2a2a2a] hover:border-orange-500/30 transition-colors">
+            <svg class="w-4 h-4 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div>
+              <p class="text-xs text-slate-500">한국소프트웨어기술진흥협회 · 2025.12.31</p>
+              <p class="font-semibold text-white text-sm mt-0.5">개인 우수훈련생상</p>
+              <p class="text-xs text-slate-500 mt-0.5">성적 우수 + 출결 100%</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-4 bg-[#1e1e1e] rounded-xl border border-[#2a2a2a] hover:border-orange-500/30 transition-colors">
+            <svg class="w-4 h-4 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div>
+              <p class="text-xs text-slate-500">중앙정보인재개발원 · 2021.11.02</p>
+              <p class="font-semibold text-white text-sm mt-0.5">팀 프로젝트 최우수상</p>
+              <p class="text-xs text-slate-500 mt-0.5">온라인 가구 쇼핑몰</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-4 bg-[#1e1e1e] rounded-xl border border-[#2a2a2a] hover:border-orange-500/30 transition-colors">
+            <svg class="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div>
+              <p class="text-xs text-slate-500">사)국제문화기술진흥원 · 2020.06.26</p>
+              <p class="font-semibold text-white text-sm mt-0.5">창업발명공모전 장려상</p>
+              <p class="text-xs text-slate-500 mt-0.5">K리그 팀 프로젝트</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-4 bg-[#1e1e1e] rounded-xl border border-[#2a2a2a] hover:border-orange-500/30 transition-colors">
+            <svg class="w-4 h-4 text-slate-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div>
+              <p class="text-xs text-slate-500">사)국제문화기술진흥원 · 2020.06.26</p>
+              <p class="font-semibold text-white text-sm mt-0.5">창업발명공모전 단체상</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 p-4 bg-[#1e1e1e] rounded-xl border border-[#2a2a2a] hover:border-orange-500/30 transition-colors">
+            <svg class="w-4 h-4 text-primary flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <div>
+              <p class="text-xs text-slate-500">백석대학교 · 2015.03 ~ 2021.02</p>
+              <p class="font-semibold text-white text-sm mt-0.5">성적 및 교수추천 장학금</p>
+              <p class="text-xs text-slate-500 mt-0.5">총 6회 수여</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="py-24 bg-[#0f0f0f]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="fade-in text-center mb-16">
+        <p class="text-primary font-semibold text-xs tracking-[0.25em] uppercase mb-3">Skills</p>
+        <h2 class="text-4xl font-extrabold text-white">기술 스택</h2>
+        <div class="section-line mx-auto mt-4"></div>
+        <p class="text-slate-500 mt-4">사용해 온 기술들입니다</p>
+      </div>
+
+      <div class="space-y-10">
+
+        <div class="fade-in">
+          <h3 class="text-xs font-semibold text-slate-600 uppercase tracking-widest mb-4">Frontend</h3>
+          <div class="flex flex-wrap gap-3">
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-orange-400 flex-shrink-0"></span>HTML5</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span>CSS3</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span>JavaScript</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0"></span>TypeScript</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></span>React</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-slate-300 flex-shrink-0"></span>Next.js</span>
+          </div>
+        </div>
+
+        <div class="fade-in">
+          <h3 class="text-xs font-semibold text-slate-600 uppercase tracking-widest mb-4">Backend</h3>
+          <div class="flex flex-wrap gap-3">
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-red-500 flex-shrink-0"></span>Java</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span>Spring Boot</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span>REST API</span>
+          </div>
+        </div>
+
+        <div class="fade-in">
+          <h3 class="text-xs font-semibold text-slate-600 uppercase tracking-widest mb-4">Database & Tools</h3>
+          <div class="flex flex-wrap gap-3">
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0"></span>MySQL</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0"></span>Git</span>
+            <span class="skill-badge"><span class="w-1.5 h-1.5 rounded-full bg-slate-400 flex-shrink-0"></span>GitHub</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== CORE COMPETENCY ===== -->
+  <section id="competency" class="py-24 bg-[#0b0b0b]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="fade-in text-center mb-16">
+        <p class="text-primary font-semibold text-xs tracking-[0.25em] uppercase mb-3">Core Competency</p>
+        <h2 class="text-4xl font-extrabold text-white">핵심 역량</h2>
+        <div class="section-line mx-auto mt-4"></div>
+        <p class="text-slate-500 mt-4">보유한 기술 역량과 구현 능력입니다</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+
+        <div class="fade-in comp-card rounded-2xl p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/></svg>
+            </div>
+            <h3 class="text-sm font-bold text-white leading-snug">Spring Boot, Java 기반 백엔드 시스템<br>분석/설계 및 구현 가능</h3>
+          </div>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>RESTful API 기반 아키텍처 설계 및 비즈니스 로직 모듈화 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>다층(MVC) 구조 기반의 서비스 로직 및 예외 처리 체계 구축 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>대규모 요청 처리 및 비동기 로직 설계 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>Spring Security를 활용한 인증·인가 구조 설계 및 세션 관리 가능</li>
+          </ul>
+        </div>
+
+        <div class="fade-in comp-card rounded-2xl p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            </div>
+            <h3 class="text-sm font-bold text-white leading-snug">MySQL, JPA, MyBatis 활용한<br>데이터베이스 분석/설계 및 최적화 수행 가능</h3>
+          </div>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>정규화 · 인덱싱 설계를 통한 쿼리 성능 최적화 및 데이터 접근 효율 개선 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>MyBatis XML 매퍼 및 JPA 엔티티 매핑을 활용한 ORM 기반 데이터 처리 구조 설계 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>트랜잭션 관리 및 예외 처리 로직을 통한 데이터 무결성 보장 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>DB 커넥션 풀링 및 트랜잭션 격리 수준 조정으로 성능 안정화 가능</li>
+          </ul>
+        </div>
+
+        <div class="fade-in comp-card rounded-2xl p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <h3 class="text-sm font-bold text-white leading-snug">API 설계·문서화 및 트러블슈팅을 통한<br>문제 해결 가능</h3>
+          </div>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>Swagger를 활용한 API 명세화 및 협업 문서 자동화 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>HTTP 상태 코드 표준화 및 예외 처리(ErrorCode Enum) 구조 구현 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>CORS, 인증/인가, 서버 통신 오류 등 주요 이슈 분석 및 해결 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>Postman/Swagger 연동 테스트 자동화로 API 품질 개선 가능</li>
+          </ul>
+        </div>
+
+        <div class="fade-in comp-card rounded-2xl p-7">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+            </div>
+            <h3 class="text-sm font-bold text-white leading-snug">AWS 및 Docker 기반의 클라우드 환경<br>구축 및 자동화 배포 가능</h3>
+          </div>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>AWS EC2 환경에서 Docker Compose를 활용한 백엔드 서비스 배포 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>Nginx, Tomcat, MySQL 컨테이너 연동 및 환경 변수 기반 설정 자동화 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>CI/CD 파이프라인 이해 및 배포 효율화 수행 가능</li>
+            <li class="flex items-start gap-2.5 text-slate-400 text-sm"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>GitHub Actions 기반 CI/CD 자동화 파이프라인 구축 가능</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="py-24 bg-[#0f0f0f]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="fade-in text-center mb-16">
+        <p class="text-primary font-semibold text-xs tracking-[0.25em] uppercase mb-3">Projects</p>
+        <h2 class="text-4xl font-extrabold text-white">프로젝트</h2>
+        <div class="section-line mx-auto mt-4"></div>
+        <p class="text-slate-500 mt-4">직접 설계하고 개발한 프로젝트들입니다</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="fade-in project-card rounded-2xl overflow-hidden">
+          <div class="h-1 bg-gradient-to-r from-orange-500 to-amber-500"></div>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+              </div>
+              <span class="text-xs font-semibold text-primary bg-orange-500/10 border border-orange-500/20 px-2 py-1 rounded-full">Web App</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">프로젝트명 01</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+              Spring Boot + React로 구현한 풀스택 웹 애플리케이션입니다.
+              REST API 설계, MySQL 연동, JWT 인증을 포함합니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">Spring Boot</span>
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">React</span>
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">MySQL</span>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-primary hover:text-primary-light text-sm font-semibold transition-colors">
+              GitHub 보기
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="fade-in project-card rounded-2xl overflow-hidden">
+          <div class="h-1 bg-gradient-to-r from-violet-500 to-purple-500"></div>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-10 h-10 bg-violet-500/10 rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+              </div>
+              <span class="text-xs font-semibold text-violet-400 bg-violet-500/10 border border-violet-500/20 px-2 py-1 rounded-full">E-Commerce</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">프로젝트명 02</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+              Next.js와 TypeScript로 개발한 쇼핑몰 프론트엔드입니다.
+              서버 사이드 렌더링과 반응형 UI를 구현했습니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">Next.js</span>
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">TypeScript</span>
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">Tailwind</span>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-primary hover:text-primary-light text-sm font-semibold transition-colors">
+              GitHub 보기
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="fade-in project-card rounded-2xl overflow-hidden">
+          <div class="h-1 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-10 h-10 bg-emerald-500/10 rounded-xl flex items-center justify-center">
+                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <span class="text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-1 rounded-full">API Server</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">프로젝트명 03</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+              Java Spring Boot 기반 RESTful API 서버입니다.
+              MySQL 데이터베이스 설계와 JPA를 활용한 데이터 관리를 구현했습니다.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">Java</span>
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">Spring Boot</span>
+              <span class="text-xs bg-[#1e1e1e] text-slate-400 border border-[#2a2a2a] px-2 py-1 rounded-md font-medium">JPA</span>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-primary hover:text-primary-light text-sm font-semibold transition-colors">
+              GitHub 보기
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="py-24 bg-[#0b0b0b]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="fade-in text-center mb-16">
+        <p class="text-primary font-semibold text-xs tracking-[0.25em] uppercase mb-3">Contact</p>
+        <h2 class="text-4xl font-extrabold text-white">연락처</h2>
+        <div class="section-line mx-auto mt-4"></div>
+        <p class="text-slate-500 mt-4">협업이나 문의가 있으시면 편하게 연락해 주세요</p>
+      </div>
+
+      <div class="fade-in max-w-2xl mx-auto">
+        <div class="card-dark rounded-2xl p-8 sm:p-10">
+          <div class="flex flex-col gap-4">
+
+            <a href="mailto:zkjjx12@gmail.com"
+               class="flex items-center gap-4 p-4 rounded-xl border border-[#242424] hover:border-primary/40 hover:bg-orange-500/5 transition-all group">
+              <div class="w-12 h-12 bg-orange-500/10 group-hover:bg-primary rounded-xl flex items-center justify-center transition-colors flex-shrink-0">
+                <svg class="w-6 h-6 text-primary group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs text-slate-600 font-medium uppercase tracking-wide">Email</p>
+                <p class="text-slate-300 font-semibold group-hover:text-primary transition-colors">zkjjx12@gmail.com</p>
+              </div>
+              <svg class="w-5 h-5 text-slate-600 group-hover:text-primary ml-auto transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="https://github.com/jeongwonwoo1996" target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-4 p-4 rounded-xl border border-[#242424] hover:border-primary/40 hover:bg-orange-500/5 transition-all group">
+              <div class="w-12 h-12 bg-[#1e1e1e] group-hover:bg-white rounded-xl flex items-center justify-center transition-colors flex-shrink-0">
+                <svg class="w-6 h-6 text-slate-300 group-hover:text-slate-900 transition-colors" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs text-slate-600 font-medium uppercase tracking-wide">GitHub</p>
+                <p class="text-slate-300 font-semibold group-hover:text-primary transition-colors">github.com/jeongwonwoo1996</p>
+              </div>
+              <svg class="w-5 h-5 text-slate-600 group-hover:text-primary ml-auto transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </a>
+
+          </div>
+          <p class="text-center text-slate-600 text-sm mt-8">메시지를 보내주시면 빠르게 답변드리겠습니다</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-[#080808] border-t border-[#141414] text-slate-600 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xl font-bold gradient-text">JWW.dev</span>
+        <p class="text-sm">© 2026 정원우. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="mailto:zkjjx12@gmail.com" class="hover:text-primary transition-colors" aria-label="Email">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+          <a href="https://github.com/jeongwonwoo1996" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-colors" aria-label="GitHub">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

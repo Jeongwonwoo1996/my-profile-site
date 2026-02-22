@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ─────────────────────────────────────────────
+   Base
+───────────────────────────────────────────── */
+* {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─────────────────────────────────────────────
+   Scrollbar
+───────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 5px; }
+::-webkit-scrollbar-track  { background: #0b0b0b; }
+::-webkit-scrollbar-thumb  { background: #f97316; border-radius: 3px; }
+
+/* ─────────────────────────────────────────────
+   Typing cursor
+───────────────────────────────────────────── */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 0.7s step-end infinite;
+  color: #f97316;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ─────────────────────────────────────────────
+   Scroll fade-in
+───────────────────────────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────
+   Gradient text  (orange → amber)
+───────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #f97316, #fb923c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────────
+   Hero background
+───────────────────────────────────────────── */
+.hero-bg {
+  background-color: #0b0b0b;
+  background-image:
+    radial-gradient(circle at 10% 50%, rgba(249, 115, 22, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 90% 15%, rgba(251, 146, 60, 0.05) 0%, transparent 50%);
+}
+
+/* ─────────────────────────────────────────────
+   Navbar
+───────────────────────────────────────────── */
+#navbar {
+  background-color: rgba(11, 11, 11, 0.92);
+}
+
+#navbar.scrolled {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+#mobile-menu {
+  transition: all 0.3s ease;
+}
+
+/* Nav link underline animation */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #f97316;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────
+   Section accent line
+───────────────────────────────────────────── */
+.section-line {
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, #f97316, transparent);
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────────
+   Dark card  (general)
+───────────────────────────────────────────── */
+.card-dark {
+  background: #161616;
+  border: 1px solid #242424;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.card-dark:hover {
+  border-color: rgba(249, 115, 22, 0.35);
+  transform: translateY(-2px);
+}
+
+/* ─────────────────────────────────────────────
+   Skill badge
+───────────────────────────────────────────── */
+.skill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #161616;
+  border: 1px solid #242424;
+  color: #94a3b8;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.skill-badge:hover {
+  transform: translateY(-2px);
+  border-color: #f97316;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.15);
+}
+
+/* ─────────────────────────────────────────────
+   Project card
+───────────────────────────────────────────── */
+.project-card {
+  background: #161616;
+  border: 1px solid #242424;
+  transition: all 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(249, 115, 22, 0.35);
+  box-shadow: 0 20px 40px rgba(249, 115, 22, 0.08);
+}
+
+/* ─────────────────────────────────────────────
+   Competency card  (left accent border on hover)
+───────────────────────────────────────────── */
+.comp-card {
+  background: #161616;
+  border: 1px solid #242424;
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+}
+.comp-card:hover {
+  border-left-color: #f97316;
+  box-shadow: -4px 0 24px rgba(249, 115, 22, 0.08);
+}
